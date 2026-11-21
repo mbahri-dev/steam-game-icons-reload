@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { playSectionClasses } from "millennium";
+import { useEffect, useRef, useState } from "react";
+import { Focusable, playSectionClasses } from "millennium";
 
 interface RepairResponse {
   ok: boolean;
@@ -44,6 +44,7 @@ function IconReload({ overview }: StatProps) {
   const [detail, setDetail] = useState(INITIAL_DETAIL);
   const [hovered, setHovered] = useState(false);
   const [successText, setSuccessText] = useState("Restored");
+  const busyRef = useRef(false);
 
   useEffect(() => {
     setStatus("idle");
@@ -54,7 +55,9 @@ function IconReload({ overview }: StatProps) {
   if (!Number.isSafeInteger(appId) || !appId || appId <= 0) return null;
 
   async function reload() {
-    if (!appId || status === "loading") return;
+    if (!appId || status === "loading" || busyRef.current) return;
+
+    busyRef.current = true;
     setStatus("loading");
     setDetail("Downloading and verifying the Steam icon...");
 
@@ -74,6 +77,8 @@ function IconReload({ overview }: StatProps) {
       setDetail(`Plugin call failed: ${reason}`);
       setStatus("error");
       console.error("Game Icons Reload:", cause);
+    } finally {
+      busyRef.current = false;
     }
   }
 
@@ -86,23 +91,18 @@ function IconReload({ overview }: StatProps) {
     : "#66c0f4";
 
   return (
-    <div
+    
+    <Focusable
       id={`steam-icon-reload-${appId}`}
       className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
       role="button"
-      tabIndex={status === "loading" ? -1 : 0}
       title={detail}
       aria-label="Reload the icon for this Steam game"
       aria-disabled={status === "loading"}
       onClick={() => void reload()}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          void reload();
-        }
-      }}
+      onActivate={() => void reload()}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseLeave={() => setHovered(false)}  
       style={{
         order: 9999,
         marginLeft: "auto",
@@ -137,7 +137,7 @@ function IconReload({ overview }: StatProps) {
           {text}
         </div>
       </div>
-    </div>
+    </Focusable>
   );
 }
 
