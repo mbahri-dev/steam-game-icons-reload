@@ -1,10 +1,10 @@
 {
-  "name": "steam-icon-reload",
+  "name": "steam-game-icons-reload",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "scripts": {
     "build": "starlight pack",
-    "dev": "starlight watch"
+    "prepare": "starlight lsp"
   },
   "devDependencies": {
     "@types/react": "19.1.1",

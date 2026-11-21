@@ -1,9 +1,9 @@
 [plugin]
 id = "steam-icon-reload"
-name = "Steam Icon Reload"
-version = "0.1.0"
+name = "Game Icons Reload"
+version = "1.0.0"
 author = "mbahri-dev"
-description = "Restore original Steam game shortcut icons"
+description = "Restore missing Steam game shortcut icons from the Library."
 
 [backend]
 entry = "backend/main.lua"

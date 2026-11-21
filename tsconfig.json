@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "paths": {
+      "millennium": [
+        "./.millennium/lsp/ts"
+      ]
+    },
+    "skipLibCheck": true,
+    "typeRoots": [
+      "./.millennium/types",
+      "./node_modules/@types"
+    ]
+  },
+  "include": [
+    "frontend/**/*",
+    ".millennium/**/*.d.ts"
+  ]
+}
