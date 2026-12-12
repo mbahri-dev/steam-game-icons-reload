@@ -1,7 +1,7 @@
 {
   "name": "steam-game-icons-reload",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "build": "starlight pack",
     "prepare": "starlight lsp"

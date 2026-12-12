@@ -1,7 +1,7 @@
 [plugin]
 id = "steam-icon-reload"
 name = "Game Icons Reload"
-version = "1.0.0"
+version = "1.1.0"
 author = "mbahri-dev"
 description = "Restore missing Steam game shortcut icons directly from the Steam Library. Windows only."
 
