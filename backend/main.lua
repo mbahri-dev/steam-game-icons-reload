@@ -12,11 +12,11 @@ return {
   patches = {
     {
       file = [[sp\.js]],
-      find = [=[className:\w+\(\)\.GameStatsSection,children:\[[^\]]*?\(0,\w+\.jsx\)\(\w+,\{\.\.\.this\.props,onSeek:]=],
+      find = [=[className:[\w$]+\(\)\.AppButtonsContainer,children:\[\(0,[\w$]+\.jsx\)\([\w$]+,\{\.\.\.this\.props\}\),\(0,[\w$]+\.jsx\)\([\w$]+,\{overview:[\w$]+,details:this\.props\.details\}\)]=],
       transforms = {
         {
-          match = [[\(0,(\w+)\.jsx\)\((\w+),\{\.\.\.this\.props,onSeek:]],
-          replace = [[(0,\1.jsx)(#{{self}}?.statsBar?.IconReload||(()=>null),{...this.props}),(0,\1.jsx)(\2,{...this.props,onSeek:]],
+          match = [=[(className:[\w$]+\(\)\.AppButtonsContainer,children:\[)(\(0,([\w$]+)\.jsx\)\([\w$]+,\{\.\.\.this\.props\}\),\(0,[\w$]+\.jsx\)\([\w$]+,\{overview:([\w$]+),details:this\.props\.details\}\))]=],
+          replace = [=[\1(0,\3.jsx)(#{{self}}?.statsBar?.IconReload||(()=>null),{overview:\4}),\2]=],
         },
       },
     },

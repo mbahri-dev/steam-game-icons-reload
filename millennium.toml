@@ -3,7 +3,7 @@ id = "steam-icon-reload"
 name = "Game Icons Reload"
 version = "1.0.0"
 author = "mbahri-dev"
-description = "Restore missing Steam game shortcut icons from the Library."
+description = "Restore missing Steam game shortcut icons directly from the Steam Library. Windows only."
 
 [backend]
 entry = "backend/main.lua"
